@@ -39,25 +39,29 @@ n≤1000*/
 #include <bits/stdc++.h>
 using namespace std;
 
-int main(){
+int main() {
     int n;
     cin >> n;
-    vector<int> dp (n + 1, 0);
-    for (int i = 1; i <= n; i++){
+
+    vector<int> dp(n + 1, 0);
+
+    for (int i = 1; i <= n; i++) {
         int divisors = 0;
-        for (int j = 1; j * j <= i; j++){
-            if (i % j == 0){
+
+        for (int j = 1; j * j <= i; j++) {
+            if (i % j == 0) {
                 divisors++;
                 if (j * j != i) {
                     divisors++;
                 }
             }
         }
-        for (int j = n; j >= i; j--){
-            
+
+        for (int sum = n; sum >= i; sum--) {
+            dp[sum] = max(dp[sum], dp[sum - i] + divisors);
         }
     }
+
+    cout << dp[n] << '\n';
+    return 0;
 }
-
-
-
