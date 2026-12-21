@@ -51,6 +51,6 @@ int main() {
         }
     }
 
-    cout << dp[m] << endl;
+    cout << dp[m-1] << endl;
     return 0;
-}
+} 
