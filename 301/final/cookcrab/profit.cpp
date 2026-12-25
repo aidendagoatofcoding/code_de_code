@@ -79,33 +79,36 @@ N/A
 Constraint
 1 ≤ all numbers ≤ 3000*/
 #include <bits/stdc++.h>
-using namespace std; 
+using namespace std;
 
-int main(){
-    int k,n,m;
+int main() {
+    int k, n, m;
     cin >> k >> n >> m;
 
-    vector<pair<int,int>> crabs(n);
-    for(int i = 0; i< n; i++){
-        cin >> crabs[i].first >> crabs [ i].second;
+    vector<pair<int, int>> crabs(n);
+    for (auto &[cost, tastiness] : crabs)
+        cin >> cost >> tastiness;
 
-    }
-    vector<pair<int,int>> vegatables(m);
-    for (int i = 0; i<m; i++){
-        cin >> vegatables[i].first >> vegatables[i].second;
-    }
-    int dp[3001][3001] = {0};
+    vector<pair<int, int>> vegetables(m);
+    for (auto &[cost, tastiness] : vegetables)
+        cin >> cost >> tastiness;
 
-    for(int i = 0; i< n; i++){
-        for(int j = k; j>= crabs[i].first; j--){
-            dp[i+1][j] = max(dp[i][j], dp[i][j-crabs[i].first]+crabs[i].second);
+    // Maximum tastiness from vegetables for every remaining budget.
+    vector<int> vegDp(k + 1, 0);
+    for (const auto &[cost, tastiness] : vegetables) {
+        for (int budget = k; budget >= cost; --budget) {
+            vegDp[budget] =
+                max(vegDp[budget], vegDp[budget - cost] + tastiness);
         }
     }
-    
-    for(int i = 0; i< m; i++){
-        for(int j = k; j>= vegatables[i].first; j--){
-            dp[n+i+1][j] = max(dp[n+i][j], dp[n+i][j-vegatables[i].first]+vegatables[i].second);
-        }
+
+    // Choose exactly one crab, then spend the remainder on vegetables.
+    int answer = 0; 
+    for (const auto &[cost, tastiness] : crabs) {
+        if (cost <= k)
+            answer = max(answer, tastiness + vegDp[k - cost]);
     }
-    cout << dp[n+m][k] << endl;
+
+    cout << answer << '\n';
+    return 0;
 }
